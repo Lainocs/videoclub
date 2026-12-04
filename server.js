@@ -8,6 +8,7 @@ const {
   LETTERBOXD_USERNAME,
   TMDB_API_KEY,
   PORT = 3000,
+  HOST = '127.0.0.1',
 } = process.env;
 
 const app = express();
@@ -175,7 +176,7 @@ app.get('/api/films', async (req, res) => {
   }
 });
 
-// écoute locale uniquement : nginx est le seul point d'entrée
-app.listen(PORT, '127.0.0.1', () => {
+// écoute locale par défaut : nginx est le seul point d'entrée (HOST=0.0.0.0 dans le conteneur)
+app.listen(PORT, HOST, () => {
   console.log(`Videoclub en ligne sur http://localhost:${PORT}`);
 });
